@@ -1,4 +1,82 @@
 @use '../abstracts/tokens';
 @use '../abstracts/mixins';
 
-// .site-nav (styled in Phase 3)
+.site-nav {
+  justify-content: space-between;
+  padding: tokens.space(xs) tokens.space(s);
+  background-color: var(--color-base-200);
+
+  @include mixins.breakpoint(tablet) {
+    padding-inline: tokens.space(l);
+  }
+
+  @include mixins.breakpoint(desktop) {
+    padding-inline: tokens.space(xl);
+  }
+
+  // Wordmark in the brand gradient, like the DAEDALUS logo
+  &__logo {
+    padding-inline-end: tokens.space(xs); // room for the italic overhang of the last letter
+    font-size: tokens.font-size(subsection);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    color: transparent;
+    background-image: var(--gradient-brand);
+    background-clip: text;
+  }
+
+  // Phone: hamburger dropdown, hidden from tablet up
+  &__dropdown {
+    @include mixins.breakpoint(tablet) {
+      display: none;
+    }
+  }
+
+  &__toggle {
+    border: none;
+    box-shadow: none;
+  }
+
+  &__icon {
+    width: tokens.space(m);
+    height: tokens.space(m);
+  }
+
+  &__menu {
+    font-size: tokens.font-size(button);
+  }
+
+  &__menu--mobile {
+    inset-inline-end: -1 * tokens.space(s); // cancel the navbar's phone padding so it touches the page edge
+    margin-top: tokens.space(xs);
+    padding: tokens.space(xs) tokens.space(s);
+    white-space: nowrap;
+    border-radius: 0;
+    background-color: var(--color-base-200);
+  }
+
+  // Tablet and desktop: horizontal row of links
+  &__menu--desktop {
+    display: none;
+    gap: tokens.space(m);
+
+    @include mixins.breakpoint(tablet) {
+      display: flex;
+    }
+  }
+
+  // Plain navigation links, underlined on hover
+  &__link {
+    display: block;
+    padding-block: tokens.space(xs);
+    text-decoration: none;
+  }
+
+  &__link:hover,
+  &__link:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: tokens.space(xs);
+  }
+}

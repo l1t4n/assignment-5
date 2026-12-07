@@ -57,6 +57,9 @@
     padding-inline: tokens.space(l);
     font-size: tokens.font-size(button);
     text-transform: uppercase;
+    border: none; // flat pill: drop daisyUI's depth border, glow and highlight
+    box-shadow: none;
+    text-shadow: none;
   }
 
   &__image {

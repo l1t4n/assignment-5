@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Daedalus by Nike: design your own sneakers, share them and discover designs from the community." />
     <title>Daedalus</title>
+
+    <!-- Google Analytics 4. type="text/plain" keeps both scripts switched off:
+         vanilla-cookieconsent only runs them after the visitor clicks "Accept". -->
+    <script type="text/plain" data-category="analytics" async src="https://www.googletagmanager.com/gtag/js?id=G-8Y7DH996X1"></script>
+    <script type="text/plain" data-category="analytics">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-8Y7DH996X1');
+    </script>
   </head>
   <body>
     <header class="site-nav navbar">

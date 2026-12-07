@@ -1,0 +1,54 @@
+@use '../abstracts/tokens';
+@use '../abstracts/mixins';
+
+// Privacy & Cookie page: one text column with the same section padding as the landing page
+.privacy {
+  padding: tokens.space(xl) tokens.space(s);
+
+  @include mixins.breakpoint(tablet) {
+    padding-inline: tokens.space(l);
+  }
+
+  @include mixins.breakpoint(desktop) {
+    padding-inline: tokens.space(xl);
+  }
+
+  &__title {
+    margin-bottom: tokens.space(l);
+    font-size: tokens.font-size(section);
+    font-weight: 700;
+
+    @include mixins.breakpoint(desktop) {
+      font-size: tokens.font-size(h3);
+    }
+  }
+
+  &__heading {
+    margin-block: tokens.space(l) tokens.space(s);
+    font-size: tokens.font-size(subsection);
+    font-weight: 700;
+  }
+
+  &__text {
+    margin-bottom: tokens.space(s);
+  }
+
+  &__list {
+    margin-bottom: tokens.space(s);
+    padding-inline-start: tokens.space(m);
+    list-style: disc;
+  }
+
+  &__link {
+    text-decoration: underline;
+  }
+
+  // The table scrolls sideways on phones instead of squeezing the columns
+  &__table-wrap {
+    overflow-x: auto;
+  }
+
+  &__table {
+    font-size: tokens.font-size(body);
+  }
+}

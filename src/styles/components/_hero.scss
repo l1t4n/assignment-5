@@ -1,4 +1,67 @@
 @use '../abstracts/tokens';
 @use '../abstracts/mixins';
 
-// .hero (styled in Phase 3)
+.hero {
+  padding: tokens.space(xl) tokens.space(s);
+  color: var(--color-base-100);
+  background-image: var(--gradient-brand-reverse); // yellow behind the red CTA
+
+  @include mixins.breakpoint(tablet) {
+    padding-inline: tokens.space(l);
+  }
+
+  @include mixins.breakpoint(desktop) {
+    padding-inline: tokens.space(xl);
+  }
+
+  // Phone: text above image. Tablet and up: side by side.
+  &__inner {
+    flex-direction: column;
+    gap: tokens.space(l);
+    padding: 0;
+
+    @include mixins.breakpoint(tablet) {
+      flex-direction: row;
+    }
+
+    @include mixins.breakpoint(desktop) {
+      gap: tokens.space(xl);
+    }
+  }
+
+  &__text {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: tokens.font-size(h3);
+    font-weight: 700;
+    line-height: 1.1;
+
+    @include mixins.breakpoint(tablet) {
+      font-size: tokens.font-size(h2);
+    }
+
+    @include mixins.breakpoint(desktop) {
+      font-size: tokens.font-size(h1);
+    }
+  }
+
+  &__lead {
+    margin-block: tokens.space(m) tokens.space(l);
+    font-size: tokens.font-size(body);
+  }
+
+  &__cta {
+    padding-inline: tokens.space(l);
+    font-size: tokens.font-size(button);
+    text-transform: uppercase;
+  }
+
+  &__image {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border-radius: tokens.radius(s);
+  }
+}

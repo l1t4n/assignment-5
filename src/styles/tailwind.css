@@ -52,4 +52,5 @@
   --color-gray-500: #28282a;
   --color-gray-600: #1f1f21;
   --gradient-brand: linear-gradient(135deg, #c96568, #90a300);
+  --gradient-brand-reverse: linear-gradient(135deg, #90a300, #c96568);
 }

@@ -34,6 +34,11 @@
     text-decoration: none;
   }
 
+  // "Cookie settings" reopens the consent banner, so it is a button that looks like the links
+  &__link--button {
+    cursor: pointer;
+  }
+
   &__link:hover,
   &__link:focus-visible {
     text-decoration: underline;

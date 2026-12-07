@@ -1,4 +1,54 @@
 @use '../abstracts/tokens';
 @use '../abstracts/mixins';
 
-// .showcase-tabs (styled in Phase 3)
+.showcase-tabs {
+  padding: tokens.space(xl) tokens.space(s);
+
+  @include mixins.breakpoint(tablet) {
+    padding-inline: tokens.space(l);
+  }
+
+  @include mixins.breakpoint(desktop) {
+    padding-inline: tokens.space(xl);
+  }
+
+  &__title {
+    margin-bottom: tokens.space(l);
+    font-size: tokens.font-size(section);
+    font-weight: 700;
+
+    @include mixins.breakpoint(desktop) {
+      font-size: tokens.font-size(h3);
+    }
+  }
+
+  &__tabs {
+    column-gap: tokens.space(s);
+    row-gap: tokens.space(m);
+  }
+
+  // Pill toggle from the app (POPULAR / FOR YOU).
+  // Phone: two equal halves. Tablet and up: sized to the label.
+  &__tab {
+    flex: 1;
+    padding-inline: tokens.space(l);
+    font-size: tokens.font-size(button);
+    text-transform: uppercase;
+    color: var(--color-base-content);
+    border-radius: tokens.radius(m);
+    background-color: var(--color-base-200);
+
+    @include mixins.breakpoint(tablet) {
+      flex: none;
+    }
+  }
+
+  &__tab:checked {
+    color: var(--color-secondary-content);
+    background-color: var(--color-secondary);
+  }
+
+  &__text {
+    font-size: tokens.font-size(body);
+  }
+}

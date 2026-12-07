@@ -14,8 +14,20 @@
     padding-inline: tokens.space(xl);
   }
 
-  // Wordmark in the brand gradient, like the DAEDALUS logo
+  // Logo icon next to the wordmark; the whole thing is one link to the top
   &__logo {
+    display: flex;
+    align-items: center;
+    gap: tokens.space(xs);
+  }
+
+  &__logo-icon {
+    width: auto;
+    height: tokens.space(l) + tokens.space(s); // 48px: the navbar's full content height (64px min-height − 2 × 8px padding)
+  }
+
+  // Wordmark in the brand gradient, like the DAEDALUS logo
+  &__logo-text {
     padding-inline-end: tokens.space(xs); // room for the italic overhang of the last letter
     font-size: tokens.font-size(subsection);
     font-weight: 700;

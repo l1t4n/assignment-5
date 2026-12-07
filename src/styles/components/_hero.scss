@@ -18,6 +18,7 @@
   &__inner {
     flex-direction: column;
     gap: tokens.space(l);
+    max-width: none; // line up with the other sections' padding instead of daisyUI's 80rem cap
     padding: 0;
 
     @include mixins.breakpoint(tablet) {

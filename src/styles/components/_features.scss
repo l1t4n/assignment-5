@@ -1,4 +1,66 @@
 @use '../abstracts/tokens';
 @use '../abstracts/mixins';
 
-// .features (styled in Phase 3)
+.features {
+  padding: tokens.space(xl) tokens.space(s);
+
+  @include mixins.breakpoint(tablet) {
+    padding-inline: tokens.space(l);
+  }
+
+  @include mixins.breakpoint(desktop) {
+    padding-inline: tokens.space(xl);
+  }
+
+  &__title {
+    margin-bottom: tokens.space(l);
+    font-size: tokens.font-size(section);
+    font-weight: 700;
+
+    @include mixins.breakpoint(desktop) {
+      font-size: tokens.font-size(h3);
+    }
+  }
+
+  // 1 column on phones, 2 from tablet, 3 on desktop
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: tokens.space(m);
+
+    @include mixins.breakpoint(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mixins.breakpoint(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  // Modelled on the app's design card: photo on top, text below
+  &__card {
+    overflow: hidden;
+    background-color: var(--color-base-200);
+  }
+
+  &__card-image {
+    width: 100%;
+    aspect-ratio: 5 / 4; // same proportions as the app's design card photo
+    object-fit: cover;
+  }
+
+  &__card-body {
+    gap: tokens.space(xs);
+    padding: tokens.space(s);
+  }
+
+  &__card-title {
+    font-size: tokens.font-size(card);
+    font-weight: 700;
+  }
+
+  &__card-text {
+    font-size: tokens.font-size(caption);
+    color: var(--color-gray-400);
+  }
+}

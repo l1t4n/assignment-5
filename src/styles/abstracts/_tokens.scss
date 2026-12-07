@@ -1,0 +1,46 @@
+@use 'sass:map';
+
+// Design system tokens (Daedalus)
+
+$spacing: (
+  xs: 8px,
+  s: 16px,
+  m: 24px,
+  l: 32px,
+  xl: 64px,
+);
+
+$radius: (
+  s: 16px,
+  m: 32px,
+  l: 64px,
+);
+
+$font-size: (
+  h1: 96px,
+  h2: 64px,
+  h3: 48px,
+  section: 32px,
+  subsection: 24px,
+  card: 16px,
+  body: 16px,
+  button: 16px,
+  caption: 14px,
+);
+
+$breakpoints: (
+  tablet: 768px,
+  desktop: 1440px,
+);
+
+@function space($key) {
+  @return map.get($spacing, $key);
+}
+
+@function radius($key) {
+  @return map.get($radius, $key);
+}
+
+@function font-size($key) {
+  @return map.get($font-size, $key);
+}

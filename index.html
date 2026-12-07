@@ -1,12 +1,99 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="daedalus">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Daedalus by Nike: design your own sneakers, share them and discover designs from the community." />
     <title>Daedalus</title>
   </head>
   <body>
-    <div id="app"></div>
+    <header class="site-nav navbar">
+      <a class="site-nav__logo" href="#top">Daedalus</a>
+
+      <nav class="site-nav__nav" aria-label="Main">
+        <div class="site-nav__dropdown dropdown dropdown-end">
+          <div class="site-nav__toggle btn btn-ghost btn-circle" tabindex="0" role="button" aria-label="Open menu">
+            <svg class="site-nav__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </div>
+          <ul class="site-nav__menu site-nav__menu--mobile dropdown-content" tabindex="-1">
+            <li><a class="site-nav__link" href="#features">Features</a></li>
+            <li><a class="site-nav__link" href="#studio">Studio</a></li>
+            <li><a class="site-nav__link" href="#">Get the app</a></li>
+          </ul>
+        </div>
+
+        <ul class="site-nav__menu site-nav__menu--desktop">
+          <li><a class="site-nav__link" href="#features">Features</a></li>
+          <li><a class="site-nav__link" href="#studio">Studio</a></li>
+          <li><a class="site-nav__link" href="#">Get the app</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero__inner hero-content">
+          <div class="hero__text">
+            <h1 class="hero__title">Design your own sole.</h1>
+            <p class="hero__lead">Daedalus by Nike puts the design studio in your pocket. Pick a sole, colour every panel, choose your materials and share your sneaker with the world.</p>
+            <a class="hero__cta btn btn-primary" href="#">Start designing</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <h2 class="features__title" id="features-title">One app, three ways to create</h2>
+        <ul class="features__grid">
+          <li class="features__card card">
+            <div class="features__card-body card-body">
+              <h3 class="features__card-title card-title">Discover</h3>
+              <p class="features__card-text">Browse designs from the community. Switch between Popular and For you, search, and filter to find your next pair.</p>
+            </div>
+          </li>
+          <li class="features__card card">
+            <div class="features__card-body card-body">
+              <h3 class="features__card-title card-title">Design studio</h3>
+              <p class="features__card-text">Choose your sole, then colour every part, pick materials and add patterns in the 3D editor.</p>
+            </div>
+          </li>
+          <li class="features__card card">
+            <div class="features__card-body card-body">
+              <h3 class="features__card-title card-title">Follow authors</h3>
+              <p class="features__card-text">Follow the designers you love and see all of their creations on one page.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="showcase-tabs" id="studio" aria-labelledby="showcase-title">
+        <h2 class="showcase-tabs__title" id="showcase-title">See what's trending</h2>
+        <div class="showcase-tabs__tabs tabs tabs-box">
+          <input class="showcase-tabs__tab tab" type="radio" name="showcase" aria-label="Popular" checked />
+          <div class="showcase-tabs__panel tab-content">
+            <p class="showcase-tabs__text">The most-liked designs of the week, ranked by the community. See what everyone is wearing and get inspired before you open the studio.</p>
+          </div>
+
+          <input class="showcase-tabs__tab tab" type="radio" name="showcase" aria-label="For you" />
+          <div class="showcase-tabs__panel tab-content">
+            <p class="showcase-tabs__text">Picks based on the soles, colours and authors you like. The more you design and follow, the better your feed gets.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer footer">
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a class="site-footer__link" href="#features">Features</a>
+        <a class="site-footer__link" href="#studio">Studio</a>
+        <a class="site-footer__link" href="#">Get the app</a>
+        <a class="site-footer__link" href="#">Terms of Use</a>
+        <a class="site-footer__link" href="#">Privacy Policy</a>
+      </nav>
+      <p class="site-footer__copy">&copy; 2026 Daedalus by Nike</p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

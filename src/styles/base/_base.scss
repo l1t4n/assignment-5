@@ -1,0 +1,5 @@
+@use '../abstracts/tokens';
+
+body {
+  font-size: tokens.font-size(body);
+}

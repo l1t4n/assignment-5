@@ -1,0 +1,55 @@
+/* Tailwind v4 entry: plain CSS, not Sass. This @import is Tailwind's required syntax. */
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Daedalus theme: colours from the design system, radius from the spacing tokens */
+@plugin "daisyui/theme" {
+  name: "daedalus";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;         /* Canvas White */
+  --color-base-200: #f5f5f5;         /* Gray-100 */
+  --color-base-300: #e5e5e5;         /* Gray-200 */
+  --color-base-content: #111111;     /* Nike Black */
+  --color-primary: #c96568;          /* Playful Red */
+  --color-primary-content: #ffffff;
+  --color-secondary: #90a300;        /* Playful Yellow */
+  --color-secondary-content: #ffffff;
+  --color-accent: #90a300;           /* Playful Yellow */
+  --color-accent-content: #ffffff;
+  --color-neutral: #111111;          /* Nike Black */
+  --color-neutral-content: #ffffff;
+  --color-info: #1151ff;             /* Blue */
+  --color-info-content: #ffffff;
+  --color-success: #007d48;          /* Green */
+  --color-success-content: #ffffff;
+  --color-error: #d30005;            /* Red */
+  --color-error-content: #ffffff;
+
+  --radius-selector: 32px;           /* Border-radius-M: tabs */
+  --radius-field: 32px;              /* Border-radius-M: pill buttons, inputs */
+  --radius-box: 16px;                /* Border-radius-S: cards */
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Colours daisyUI has no slot for */
+:root {
+  --color-gray-300: #cacacb;
+  --color-gray-400: #707072;
+  --color-gray-500: #28282a;
+  --color-gray-600: #1f1f21;
+  --gradient-brand: linear-gradient(135deg, #c96568, #90a300);
+}

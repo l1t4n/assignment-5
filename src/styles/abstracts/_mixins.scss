@@ -1,0 +1,13 @@
+@use 'sass:map';
+@use 'tokens';
+
+// Mobile-first: base styles target 375px, this adds rules from a breakpoint up.
+@mixin breakpoint($name) {
+  @if not map.has-key(tokens.$breakpoints, $name) {
+    @error 'Unknown breakpoint `#{$name}`. Use: #{map.keys(tokens.$breakpoints)}';
+  }
+
+  @media (min-width: map.get(tokens.$breakpoints, $name)) {
+    @content;
+  }
+}

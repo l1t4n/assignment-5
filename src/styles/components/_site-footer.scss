@@ -1,4 +1,48 @@
 @use '../abstracts/tokens';
 @use '../abstracts/mixins';
 
-// .site-footer (styled in Phase 3)
+.site-footer {
+  // Phone: links above the copyright. Tablet and up: one row, pushed apart.
+  display: flex;
+  flex-direction: column;
+  gap: tokens.space(m);
+  padding: tokens.space(l) tokens.space(s);
+  color: var(--color-neutral-content);
+  background-color: var(--color-neutral);
+
+  @include mixins.breakpoint(tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: tokens.space(l);
+  }
+
+  @include mixins.breakpoint(desktop) {
+    padding-inline: tokens.space(xl);
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: tokens.space(xs) tokens.space(m);
+  }
+
+  // Same link style as the header: plain, thick underline on hover
+  &__link {
+    padding-block: tokens.space(xs);
+    font-size: tokens.font-size(body);
+    text-decoration: none;
+  }
+
+  &__link:hover,
+  &__link:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: tokens.space(xs);
+  }
+
+  &__copy {
+    font-size: tokens.font-size(caption);
+    color: var(--color-gray-300);
+  }
+}
